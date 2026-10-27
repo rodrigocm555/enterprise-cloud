@@ -1,0 +1,12 @@
+import { useState } from 'react'
+import { Decimal } from '@/compartido/utilidades/formato'
+import { hoyLima } from '@/compartido/utilidades/documentos'
+import { OperacionModal } from '@/compartido/ui/OperacionModal'
+import { SeleccionMaestro } from '@/modulos/mantenimiento'
+import type { OrdenCompra } from '../tipos'
+import { recibirOrden } from '../servicio'
+export function RecibirOrden({ orden, alCerrar, alGuardar }: { orden: OrdenCompra; alCerrar: () => void; alGuardar: (numero: string) => void }) {
+  const [solicitudId] = useState(() => crypto.randomUUID()), [fecha, setFecha] = useState(hoyLima()), [serie, setSerie] = useState(''), [numero, setNumero] = useState('')
+  const [lineas, setLineas] = useState(orden.lineas.map((l) => ({ productoId: l.productoId, cantidad: new Decimal(l.cantidad).minus(l.recibida).toFixed() })))
+  return <OperacionModal titulo={`Recibir ${orden.numero}`} resumen={`${orden.proveedor} · ${orden.almacen} · ${lineas.map((l) => `${orden.lineas.find((r) => r.productoId === l.productoId)?.nombre}: ${l.cantidad}`).join('; ')}. Se registrará el ingreso al Kardex.`} ejecutar={() => recibirOrden({ solicitudId, fecha, ordenNumero: orden.numero, almacenId: orden.almacenId, serieProveedor: serie, numeroProveedor: numero, lineas })} alCerrar={alCerrar} alGuardar={alGuardar}><SeleccionMaestro catalogo="almacenes" valor={orden.almacenId} filtro={(r) => r.id === orden.almacenId} alCambiar={() => undefined} /><div className="grid gap-4 sm:grid-cols-3"><div className="field"><label htmlFor="recepcion-fecha">Fecha</label><input id="recepcion-fecha" type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} /></div><div className="field"><label htmlFor="recepcion-serie">Serie proveedor (opcional)</label><input id="recepcion-serie" value={serie} onChange={(e) => setSerie(e.target.value)} /></div><div className="field"><label htmlFor="recepcion-numero">Número proveedor (opcional)</label><input id="recepcion-numero" value={numero} onChange={(e) => setNumero(e.target.value)} /></div></div>{lineas.map((l, i) => <div className="field" key={l.productoId}><label htmlFor={`recibir-${i}`}>{orden.lineas[i].nombre} · Pendiente: {new Decimal(orden.lineas[i].cantidad).minus(orden.lineas[i].recibida).toFixed()}</label><input id={`recibir-${i}`} inputMode="decimal" value={l.cantidad} onChange={(e) => setLineas(lineas.map((r, j) => i === j ? { ...r, cantidad: e.target.value } : r))} /></div>)}</OperacionModal>
+}

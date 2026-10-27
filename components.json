@@ -1,0 +1,6 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york", "rsc": false, "tsx": true,
+  "tailwind": { "config": "tailwind.config.js", "css": "src/app/theme.css", "baseColor": "neutral", "cssVariables": true },
+  "aliases": { "components": "@/compartido/ui", "utils": "@/compartido/utilidades/clases", "ui": "@/compartido/ui/primitives", "lib": "@/compartido/utilidades", "hooks": "@/compartido/utilidades" }
+}

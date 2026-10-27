@@ -1,0 +1,6 @@
+export { leer, escribir, ErrorAlmacenamiento, VERSION_ESQUEMA } from './local'
+export { RepositorioBase } from './repositorio-base'
+export type { Entidad, Pagina, ParametrosLista, Nuevo } from './repositorio-base'
+export { siguienteNumero } from './series'
+export type { Serie } from './series'
+export { restablecerDemo } from '@/nucleo/datos-iniciales/semillas'

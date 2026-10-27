@@ -1,0 +1,22 @@
+# SalesIA Demo: reglas del agente
+- Trabajar solo el bloque autorizado; detenerse al cerrarlo. Español de Perú, PEN y hora de Lima.
+- Aplicación React/TypeScript estricto, Vite/npm, Tailwind/shadcn, Query/Table, RHF/Zod y ECharts.
+- Persistencia exclusivamente localStorage; ninguna llamada HTTP para datos o identidad.
+- Dinero, precios y cantidades con decimal.js; persistirlos como texto. Fechas almacenadas en UTC.
+- Estructura: app/, compartido/{ui,utilidades,importar-exportar}, nucleo/{almacenamiento,tiempo-real,datos-iniciales}, modulos/.
+- Seis módulos: inicio, mantenimiento, compras, inventario, ventas y reportes.
+- Cada módulo contiene index.ts, tipos.ts, repositorio.ts, servicio.ts, paginas/ y componentes/.
+- Cruces entre módulos solo mediante index.ts; ESLint restringe accesos internos. Reglas en servicios.
+- Maestros exclusivamente en Mantenimiento; desactivar, nunca eliminar. CLIENTES VARIOS protegido.
+- Documentos por número en rutas; anular con motivo y revertir. Inventario será el único escritor de existencias.
+- navigation.ts es la única configuración de módulos, rutas, iconos, permisos y vistas internas.
+- Sidebar de un nivel; etiquetas fijas OPERACIONES, ANÁLISIS y ADMINISTRACIÓN, sin submenús.
+- Repositorios asíncronos; paginación, búsqueda, filtros y orden locales. Claves salesia:<modulo>:<coleccion>.
+- Consultas con claves [modulo, coleccion, ...parametros]; cambios invalidan Query, también entre pestañas.
+- Conservar tema bosque/grafito y estados de carga, vacío y error; un único rol administrador simulado.
+- No precargar clientes comerciales, proveedores ni productos; el estudiante los registrará.
+- No modificar la carpeta original C:\Users\USER\Desktop\SalesIA; se consulta solo como referencia.
+- Sin operaciones git, delegación, scripts temporales ni automatización de navegador.
+- Cada control se ejecuta una vez, máximo tres minutos: pruebas críticas Vitest, lint y build. Reportar fallos sin repetir.
+- Sin documentación adicional: mantener únicamente AGENTS.md y RESUMEN.md (aproximadamente 60 líneas).
+- Al retomar, leer estos documentos y el bloque solicitado; explicar el plan antes de editar.

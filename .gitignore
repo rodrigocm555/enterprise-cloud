@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+.referencia/
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.tsbuildinfo

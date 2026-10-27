@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #0f6b4d;
+  --sidebar: #17212b;
+  --accent: #e0a526;
+  --background: #f5f7f6;
+  --surface: #ffffff;
+  --foreground: #1f2937;
+  --border: #e2e8e5;
+  --muted: #58665f;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #0284c7;
+  --success-text: #166534;
+  --success-bg: #dcfce7;
+  --warning-text: #854d0e;
+  --warning-bg: #fef9c3;
+  --info-text: #075985;
+  --info-bg: #e0f2fe;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply m-0 bg-background font-sans text-foreground antialiased; }
+  button, input, select, textarea { font: inherit; }
+  button:disabled { @apply cursor-not-allowed; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-primary; }
+  input, select { @apply h-10 w-full rounded-lg border bg-surface px-3 text-sm; }
+  textarea { @apply min-h-24 w-full rounded-lg border bg-surface p-3 text-sm; }
+  input::placeholder { @apply text-muted; }
+  input[type='checkbox'] { @apply h-4 w-4 rounded accent-primary; }
+  aside :focus-visible { @apply outline-accent; }
+  label { @apply text-sm font-medium; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border bg-surface shadow-sm; }
+  .field { @apply space-y-1.5; }
+  .field-error { @apply text-xs text-danger; }
+}
+
+.solo-print { display: none; }
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: white; color: #111; font-size: 10pt; }
+  aside, main ~ footer, body header, .no-print { display: none !important; }
+  aside + div { margin-left: 0 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .solo-print { display: block; }
+  .card { box-shadow: none; border-color: #bbb; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 5px; border-bottom: 1px solid #ddd; text-align: left; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+}
